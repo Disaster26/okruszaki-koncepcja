@@ -33,17 +33,6 @@ if(lb){
  lb.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)pokaz(idx+(dx<0?1:-1))});
 }
 function lbZamknij(){if(window.lbZamknij)window.lbZamknij()}
-/* panel wariantów (tylko podgląd) */
-var wp=d.getElementById('warianty');
-if(wp){
- var h=d.documentElement,kl={m:['','m-pom']},kup=wp.querySelector('.w-kup');
- function stan(k){var l=kl[k];for(var i=l.length-1;i>0;i--)if(h.classList.contains(l[i]))return i;return 0}
- function odswiez(){wp.querySelectorAll('[data-w]').forEach(function(x){x.setAttribute('aria-pressed',String(stan(x.getAttribute('data-w'))==+x.getAttribute('data-v')))})}
- wp.querySelectorAll('[data-w]').forEach(function(x){x.addEventListener('click',function(){var k=x.getAttribute('data-w'),v=+x.getAttribute('data-v');kl[k].forEach(function(c,i){if(c)h.classList.toggle(c,i==v)});try{sessionStorage.setItem('okr-'+k,String(v))}catch(e){}odswiez()})});
- kup.addEventListener('click',function(){var on=wp.classList.toggle('on');kup.setAttribute('aria-expanded',String(on))});
- if(/[?&]zakladki=/.test(location.search)){wp.classList.add('on');kup.setAttribute('aria-expanded','true')}
- odswiez();
-}
 /* formularz w podglądzie nie wysyła wiadomości */
 var f=d.getElementById('form');
 if(f)f.addEventListener('submit',function(e){e.preventDefault();d.getElementById('ok').style.display='block';d.getElementById('ok').focus()});
