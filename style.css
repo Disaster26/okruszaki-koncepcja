@@ -67,7 +67,7 @@ p{margin:0 0 1em}
 .okr{position:absolute;border-radius:50%;pointer-events:none}
 .o-z{background:var(--zolty)}.o-t{background:var(--terra)}.o-g{background:var(--ziel)}.o-k{background:var(--krem)}.o-m{background:var(--mieta)}
 
-/* hero strony głównej: proste zdjęcie na całą szerokość, dzieci po prawej, pod spodem pasek #d7876e */
+/* hero strony głównej: zdjęcie łąki, pod spodem cienka linia #00585a */
 .hero{position:relative;min-height:calc(100svh - 81px);display:flex;align-items:center;overflow:hidden;background:#4d5a26;border-bottom:2px solid var(--morski)}
 .hero img.tlo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 45%}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,58,60,.8) 0%,rgba(0,58,60,.56) 30%,rgba(0,58,60,0) 50%)}
@@ -76,9 +76,16 @@ p{margin:0 0 1em}
 .hero .lead{font-size:clamp(1.05rem,1.5vw,1.3rem);max-width:28em;margin-bottom:28px;color:#f3faf8}
 @media (min-width:761px){.hero .wrap{width:auto;margin:0;padding-left:clamp(28px,5.5vw,120px);padding-right:28px;max-width:calc(640px + 5.5vw)}}
 @media (min-width:1600px){.hero{min-height:min(calc(100svh - 81px),1100px)}}
+/* zdjęcie łąki ma 1536 px: na szerszych ekranach układ dzielony (tekst na pasie marki, zdjęcie po prawej bez powiększania) */
+@media (min-width:1000px){
+ .hero{--p:clamp(420px,38vw,1024px);background:var(--morski)}
+ .hero img.tlo{left:var(--p);width:calc(100% - var(--p));object-position:35% 50%}
+ .hero::after{background:linear-gradient(90deg,var(--morski) 0,var(--morski) var(--p),rgba(0,88,90,0) calc(var(--p) + 80px))}
+ .hero .wrap{max-width:var(--p);padding-right:40px}
+}
 @media (max-width:760px){
  .hero{display:flex;flex-direction:column;min-height:calc(100svh - 67px);background:#003a3c;border-bottom-width:2px}
- .hero img.tlo{position:relative;inset:auto;display:block;flex:1 1 0;height:0;min-height:280px;object-position:86% 50%}
+ .hero img.tlo{position:relative;inset:auto;display:block;flex:1 1 0;height:0;min-height:280px;object-position:46% 50%}
  .hero::after{display:none}
  .hero .wrap::before{content:"";position:absolute;z-index:-1;left:50%;width:100vw;transform:translateX(-50%);bottom:calc(100% - 64px);height:210px;background:linear-gradient(0deg,#003a3c 0,rgba(0,58,60,.7) 95px,rgba(0,58,60,0) 210px);pointer-events:none}
  .hero .wrap{margin-top:-64px;padding:0 0 28px}
