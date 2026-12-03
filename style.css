@@ -67,29 +67,33 @@ p{margin:0 0 1em}
 .okr{position:absolute;border-radius:50%;pointer-events:none}
 .o-z{background:var(--zolty)}.o-t{background:var(--terra)}.o-g{background:var(--ziel)}.o-k{background:var(--krem)}.o-m{background:var(--mieta)}
 
-/* hero strony głównej: zdjęcie łąki, pod spodem cienka linia #00585a */
-.hero{position:relative;min-height:calc(100svh - 81px);display:flex;align-items:center;overflow:hidden;background:#4d5a26;border-bottom:2px solid var(--morski)}
-.hero img.tlo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 45%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,58,60,.8) 0%,rgba(0,58,60,.56) 30%,rgba(0,58,60,0) 50%)}
-.hero .wrap{position:relative;z-index:2;color:#fff;padding:150px 0 90px}
-.hero h1{color:#fff;max-width:11em;margin-bottom:.4em;font-size:clamp(2.1rem,4.4vw,3.7rem)}
-.hero .lead{font-size:clamp(1.05rem,1.5vw,1.3rem);max-width:28em;margin-bottom:28px;color:#f3faf8}
-@media (min-width:761px){.hero .wrap{width:auto;margin:0;padding-left:clamp(28px,5.5vw,120px);padding-right:28px;max-width:calc(640px + 5.5vw)}}
+/* hero strony głównej: zdjęcie łąki na całą szerokość, pod nim tekst na zieleni trawy z krótkim, jasnym przejściem (telefon i komputer w tym samym układzie) */
+.hero{--trawa:59,110,31;position:relative;min-height:calc(100svh - 81px);display:flex;flex-direction:column;overflow:hidden;background:rgb(var(--trawa));border-bottom:2px solid var(--morski)}
+.hero img.tlo{position:relative;display:block;flex:1 1 0;width:100%;height:0;min-height:280px;object-fit:cover;object-position:50% 72%}
+.hero .wrap{position:relative;z-index:2;color:#fff;margin-top:-40px;padding:0 0 clamp(26px,3vw,44px)}
+.hero .wrap::before{content:"";position:absolute;z-index:-1;left:50%;width:100vw;transform:translateX(-50%);bottom:calc(100% - 40px);height:150px;background:linear-gradient(0deg,rgb(var(--trawa)) 0,rgba(var(--trawa),.88) 40px,rgba(var(--trawa),.45) 92px,rgba(var(--trawa),0) 150px);pointer-events:none}
+.hero h1{color:#fff;margin-bottom:.45em;font-size:clamp(2.1rem,4.2vw,3.7rem);text-shadow:0 2px 12px rgba(20,45,10,.35)}
+.hero .btn-o{background:rgba(20,50,12,.22)}
+@media (min-width:761px){
+ .hero .wrap{width:auto;margin-left:0;margin-right:0;padding-left:clamp(28px,5.5vw,120px);padding-right:clamp(28px,5.5vw,120px);display:flex;align-items:flex-end;justify-content:space-between;gap:28px 48px;flex-wrap:wrap}
+ .hero h1{max-width:15em;margin:0;font-size:clamp(2rem,3vw,3.4rem)}
+ .hero .btns{flex:none}
+}
 @media (min-width:1600px){.hero{min-height:min(calc(100svh - 81px),1100px)}}
-/* zdjęcie łąki ma 1536 px: na szerszych ekranach układ dzielony (tekst na pasie marki, zdjęcie po prawej bez powiększania) */
-@media (min-width:1000px){
- .hero{--p:clamp(420px,38vw,1024px);background:var(--morski)}
- .hero img.tlo{left:var(--p);width:calc(100% - var(--p));object-position:35% 50%}
- .hero::after{background:linear-gradient(90deg,var(--morski) 0,var(--morski) var(--p),rgba(0,88,90,0) calc(var(--p) + 80px))}
- .hero .wrap{max-width:var(--p);padding-right:40px}
+/* zdjęcie ma 1536 px: powyżej 2000 px szerokości hero jako zaokrąglona karta max 1990 px (skala zdjęcia <= 1,3x), wokół krem z okruszkami */
+.hero-ramka{position:relative}
+.hero-ramka>.okr{display:none}
+@media (min-width:2000px){
+ .hero-ramka{background:var(--krem);padding:0 0 30px}
+ .hero-ramka>.okr{display:block}
+ .hero{max-width:1990px;margin:0 auto;border:0;border-radius:0 0 34px 34px;box-shadow:0 18px 50px rgba(0,60,62,.16)}
+ .hero .wrap::before{width:100%;left:0;transform:none}
 }
 @media (max-width:760px){
- .hero{display:flex;flex-direction:column;min-height:calc(100svh - 67px);background:#003a3c;border-bottom-width:2px}
- .hero img.tlo{position:relative;inset:auto;display:block;flex:1 1 0;height:0;min-height:280px;object-position:46% 50%}
- .hero::after{display:none}
- .hero .wrap::before{content:"";position:absolute;z-index:-1;left:50%;width:100vw;transform:translateX(-50%);bottom:calc(100% - 64px);height:210px;background:linear-gradient(0deg,#003a3c 0,rgba(0,58,60,.7) 95px,rgba(0,58,60,0) 210px);pointer-events:none}
- .hero .wrap{margin-top:-64px;padding:0 0 28px}
- .hero .lead{margin-bottom:24px}
+ .hero{min-height:calc(100svh - 67px);border-bottom-width:2px}
+ .hero img.tlo{object-position:46% 50%}
+ .hero .wrap{margin-top:-44px;padding:0 0 26px}
+ .hero .wrap::before{bottom:calc(100% - 44px);background:linear-gradient(0deg,rgb(var(--trawa)) 0,rgba(var(--trawa),.88) 44px,rgba(var(--trawa),.45) 95px,rgba(var(--trawa),0) 150px)}
  .hero .btns{flex-direction:column}
  .hero .btn{width:100%}
 }
