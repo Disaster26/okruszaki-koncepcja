@@ -12,6 +12,7 @@
 <link rel="icon" type="image/png" sizes="48x48" href="img/ikona-48.png"><link rel="icon" type="image/png" sizes="96x96" href="img/ikona-96.png"><link rel="icon" type="image/png" sizes="192x192" href="img/ikona-192.png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/baloo2.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/baloo2-ext.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/laka3-1536.webp" imagesrcset="img/laka3-640.webp 640w, img/laka3-1024.webp 1024w, img/laka3-1536.webp 1536w" imagesizes="(max-width:760px) 260vw, (min-width:2000px) 1990px, 100vw" fetchpriority="high">
+<script>(function(){try{if((new URLSearchParams(location.search).get('wariant')||'').toLowerCase()=='b')document.documentElement.classList.add('prz-b')}catch(e){}})();</script>
 <link rel="stylesheet" href="style.css">
 <style>
 .wylinka-badge{display:inline-flex;align-items:center;gap:.4em;color:inherit;text-decoration:none;font-size:.875em;line-height:1;opacity:.85}
@@ -116,6 +117,11 @@
 <li><span class="kr" style="background:var(--morski)"></span><span><b>Godziny otwarcia</b>6.30 - 16.30</span></li></ul><div class="btns"><a class="btn btn-m" href="kontakt.html">Napisz do nas</a></div></div>
 <div class="mapa"><iframe src="https://maps.google.com/maps?q=Beskidzka%20348%2C%2043-378%20Rybarzowice&amp;z=15&amp;output=embed" title="Mapa dojazdu: Żłobek Lucky OKRUSZAKI, ul. Beskidzka 348, Rybarzowice" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
 </div></section>
+<div class="prz-wyb" role="group" aria-label="Wariant przejścia pod zdjęciem">Przejście:<button type="button" data-v="a">A<span> ciemnozielone</span></button><button type="button" data-v="b">B<span> #5bab90</span></button></div>
+<script>(function(){var h=document.documentElement,bt=document.querySelectorAll('.prz-wyb button');
+function ust(v){h.classList.toggle('prz-b',v=='b');bt.forEach(function(x){x.setAttribute('aria-pressed',String(x.getAttribute('data-v')==v))})}
+ust(h.classList.contains('prz-b')?'b':'a');
+bt.forEach(function(x){x.addEventListener('click',function(){var v=x.getAttribute('data-v');ust(v);try{history.replaceState(null,'','?wariant='+v)}catch(e){}})})})();</script>
 </main>
 <footer class="stopka"><div class="wrap">
 <div class="st">

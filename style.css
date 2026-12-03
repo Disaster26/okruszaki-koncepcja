@@ -67,13 +67,22 @@ p{margin:0 0 1em}
 .okr{position:absolute;border-radius:50%;pointer-events:none}
 .o-z{background:var(--zolty)}.o-t{background:var(--terra)}.o-g{background:var(--ziel)}.o-k{background:var(--krem)}.o-m{background:var(--mieta)}
 
-/* hero strony głównej: zdjęcie łąki na całą szerokość, pod nim tekst na zieleni trawy z krótkim, jasnym przejściem (telefon i komputer w tym samym układzie) */
-.hero{--trawa:59,110,31;position:relative;min-height:calc(100svh - 81px);display:flex;flex-direction:column;overflow:hidden;background:rgb(var(--trawa));border-bottom:2px solid var(--morski)}
+/* hero strony głównej: zdjęcie łąki na całą szerokość, pod nim napis na trawie ze zdjęcia przykrytej półprzezroczystą zielenią marki (krótkie przejście) */
+/* wariant A (domyślny): ciemna zieleń #00585a; wariant B (html.prz-b): zieleń #5bab90 z ciemnym napisem */
+.hero{--prz:0,88,90;--prz-a:.72;--prz-tlo:#3d6e4c;--prz-txt:#fff;position:relative;min-height:calc(100svh - 81px);display:flex;flex-direction:column;overflow:hidden;background:var(--prz-tlo);border-bottom:2px solid var(--morski)}
 .hero img.tlo{position:relative;display:block;flex:1 1 0;width:100%;height:0;min-height:280px;object-fit:cover;object-position:50% 72%}
-.hero .wrap{position:relative;z-index:2;color:#fff;margin-top:-40px;padding:0 0 clamp(26px,3vw,44px)}
-.hero .wrap::before{content:"";position:absolute;z-index:-1;left:50%;width:100vw;transform:translateX(-50%);bottom:calc(100% - 40px);height:150px;background:linear-gradient(0deg,rgb(var(--trawa)) 0,rgba(var(--trawa),.88) 40px,rgba(var(--trawa),.45) 92px,rgba(var(--trawa),0) 150px);pointer-events:none}
-.hero h1{color:#fff;margin-bottom:.45em;font-size:clamp(2.1rem,4.2vw,3.7rem);text-shadow:0 2px 12px rgba(20,45,10,.35)}
-.hero .btn-o{background:rgba(20,50,12,.22)}
+.hero .wrap{position:relative;z-index:2;color:var(--prz-txt);margin-top:-40px;padding:0 0 clamp(26px,3vw,44px)}
+.hero .wrap::before,.hero .wrap::after{content:"";position:absolute;left:50%;width:100vw;transform:translateX(-50%);pointer-events:none}
+/* trawa z dołu zdjęcia (odbicie lustrzane, lekko rozmyta) */
+.hero .wrap::after{z-index:-2;top:0;bottom:-12px;background:url(img/laka3-trawa-1536.webp) 50% 0/1536px auto repeat;filter:blur(4px);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 40px);mask-image:linear-gradient(180deg,transparent 0,#000 40px)}
+/* półprzezroczysta zieleń: krótkie przejście od zdjęcia, pod napisem stała przezroczystość */
+.hero .wrap::before{z-index:-1;top:-110px;bottom:0;background:linear-gradient(180deg,rgba(var(--prz),0) 0,rgba(var(--prz),calc(var(--prz-a)*.5)) 55px,rgba(var(--prz),var(--prz-a)) 110px)}
+.hero h1{color:var(--prz-txt);margin-bottom:.45em;font-size:clamp(2.1rem,4.2vw,3.7rem);text-shadow:0 2px 12px rgba(0,40,40,.45)}
+.hero .btn-o{background:rgba(0,50,50,.28)}
+html.prz-b .hero{--prz:91,171,144;--prz-a:.8;--prz-tlo:#86b38e;--prz-txt:#00282a}
+html.prz-b .hero h1{text-shadow:0 1px 14px rgba(255,255,255,.35)}
+html.prz-b .hero .btn-o{color:#00282a;border-color:#00282a;background:rgba(255,255,255,.32)}
+html.prz-b .hero .btn-o:hover{background:rgba(255,255,255,.5)}
 @media (min-width:761px){
  .hero .wrap{width:auto;margin-left:0;margin-right:0;padding-left:clamp(28px,5.5vw,120px);padding-right:clamp(28px,5.5vw,120px);display:flex;align-items:flex-end;justify-content:space-between;gap:28px 48px;flex-wrap:wrap}
  .hero h1{max-width:15em;margin:0;font-size:clamp(2rem,3vw,3.4rem)}
@@ -87,16 +96,22 @@ p{margin:0 0 1em}
  .hero-ramka{background:var(--krem);padding:0 0 30px}
  .hero-ramka>.okr{display:block}
  .hero{max-width:1990px;margin:0 auto;border:0;border-radius:0 0 34px 34px;box-shadow:0 18px 50px rgba(0,60,62,.16)}
- .hero .wrap::before{width:100%;left:0;transform:none}
+ .hero .wrap::before,.hero .wrap::after{width:100%;left:0;transform:none}
 }
 @media (max-width:760px){
  .hero{min-height:calc(100svh - 67px);border-bottom-width:2px}
  .hero img.tlo{object-position:46% 50%}
  .hero .wrap{margin-top:-44px;padding:0 0 26px}
- .hero .wrap::before{bottom:calc(100% - 44px);background:linear-gradient(0deg,rgb(var(--trawa)) 0,rgba(var(--trawa),.88) 44px,rgba(var(--trawa),.45) 95px,rgba(var(--trawa),0) 150px)}
+ .hero .wrap::after{background-image:url(img/laka3-trawa-768.webp);background-size:768px auto;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 44px);mask-image:linear-gradient(180deg,transparent 0,#000 44px)}
+ .hero .wrap::before{top:-106px}
  .hero .btns{flex-direction:column}
  .hero .btn{width:100%}
 }
+/* przełącznik wariantów przejścia (tylko podgląd, przy wdrożeniu usunąć) */
+.prz-wyb{position:fixed;z-index:60;right:12px;top:92px;display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--linia);border-radius:999px;padding:5px 6px 5px 12px;box-shadow:0 6px 20px rgba(0,60,62,.18);font:700 13px/1 Nunito,sans-serif;color:var(--tekst)}
+.prz-wyb button{font:800 13px/1 Nunito,sans-serif;border:2px solid var(--morski);background:#fff;color:var(--morski);border-radius:999px;padding:7px 11px;cursor:pointer}
+.prz-wyb button[aria-pressed="true"]{background:var(--morski);color:#fff}
+@media (max-width:760px){.prz-wyb{top:76px;right:8px;padding-left:10px}.prz-wyb button{padding:7px 13px}.prz-wyb span{display:none}}
 /* sekcje */
 .sek{padding:clamp(64px,9vw,120px) 0;position:relative;overflow:hidden}
 .sek-s{background:var(--krem)}
